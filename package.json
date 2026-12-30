@@ -1,13 +1,14 @@
 {
   "name": "api-key-checker",
-  "version": "1.0.1",
-  "description": "Validate API keys and check rate limits for 20+ AI providers",
+  "version": "2.0.0",
+  "description": "Validate API keys and check limits and balances for AI providers",
   "main": "main.js",
   "type": "module",
   "scripts": {
     "dev": "node esbuild.config.mjs",
     "build": "tsc -noEmit -skipLibCheck && node esbuild.config.mjs production",
     "lint": "eslint 'src/**/*.ts'",
+    "test": "node --test test/*.test.mjs",
     "version": "node version-bump.mjs && git add manifest.json versions.json"
   },
   "keywords": [],

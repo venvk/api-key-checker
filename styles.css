@@ -24,29 +24,20 @@
 
 .akc-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(420px, 1fr));
-  gap: 12px;
+  grid-template-columns: repeat(auto-fill, minmax(min(560px, 100%), 1fr));
+  gap: 8px;
   align-items: start;
-}
-
-@media (max-width: 900px) {
-  .akc-grid {
-    grid-template-columns: 1fr;
-  }
-  .api-key-checker-view {
-    padding: 8px;
-  }
 }
 
 .akc-section {
   border: 1px solid var(--background-modifier-border);
   border-radius: 8px;
-  overflow: hidden;
   min-width: 0;
 }
 
 .akc-section-header {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 6px;
   padding: 8px 10px;
@@ -61,8 +52,22 @@
   cursor: pointer;
 }
 
+.akc-arrow:focus-visible,
+.akc-key > span:focus-visible {
+  outline: 2px solid var(--background-modifier-border-focus);
+  border-radius: 3px;
+}
+
 .akc-clickable:hover {
   background: var(--background-secondary-alt);
+}
+
+.akc-draggable {
+  cursor: grab;
+}
+
+.akc-dragging {
+  opacity: 0.45;
 }
 
 .akc-arrow {
@@ -86,6 +91,15 @@
   background: var(--background-primary);
 }
 
+/* Black or white transparent logos keep the same background in both themes. */
+.akc-favicon--on-light {
+  background: #fff;
+}
+
+.akc-favicon--on-dark {
+  background: #222;
+}
+
 .akc-section-count {
   color: var(--text-muted);
   font-size: 0.8em;
@@ -101,7 +115,7 @@
 
 .akc-table th,
 .akc-table td {
-  padding: 4px 10px;
+  padding: 2px 7px;
   border-top: 1px solid var(--background-modifier-border);
   text-align: left;
 }
@@ -148,7 +162,7 @@
 }
 
 .akc-status--limit {
-  color: var(--color-yellow);
+  color: #e0a82e;
 }
 
 .akc-status--invalid {
@@ -187,48 +201,127 @@
   flex-shrink: 0;
 }
 
-.akc-input-wrapper {
-  display: flex;
-  border: 1px solid var(--background-modifier-border);
-  border-radius: 6px;
-  overflow: hidden;
-  margin-bottom: 8px;
-}
-
-.akc-line-numbers {
-  display: flex;
-  flex-direction: column;
-  padding: 8px 0;
-  background: var(--background-secondary);
-  color: var(--text-muted);
-  font-family: var(--font-monospace);
+.akc-balance {
   font-size: 0.8em;
-  line-height: 1.5;
-  text-align: right;
-  user-select: none;
-  overflow: hidden;
-  min-width: 28px;
+  flex-shrink: 0;
 }
 
-.akc-line-numbers span {
-  padding: 0 6px;
+.akc-reset {
+  font-size: 0.8em;
+  white-space: nowrap;
 }
 
-.akc-input-wrapper .akc-textarea {
-  flex: 1;
-  border: none;
-  border-radius: 0;
-  resize: none;
-  font-family: var(--font-monospace);
+.akc-used {
+  font-size: 0.8em;
+  white-space: nowrap;
+}
+
+.akc-quota,
+.akc-expires {
+  font-size: 0.8em;
+  white-space: nowrap;
+}
+
+.akc-tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
   font-size: 0.85em;
-  line-height: 1.5;
-  padding: 8px 10px;
-  background: var(--background-primary);
+  flex-wrap: wrap;
+}
+
+.akc-tools-label {
+  color: var(--text-muted);
+}
+
+.akc-tools-item {
   color: var(--text-normal);
 }
 
-.akc-input-wrapper .akc-textarea:focus {
-  outline: none;
+.akc-tool-icon {
+  vertical-align: middle;
+  margin-right: 2px;
+  border-radius: 3px;
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+}
+
+.akc-tool-icon--inactive {
+  filter: grayscale(1);
+  opacity: 0.5;
+}
+
+.akc-field-label {
+  color: var(--text-muted);
+  font-size: 0.8em;
+  margin-bottom: 6px;
+}
+
+.akc-provider-select {
+  width: 100%;
+  margin-bottom: 12px;
+}
+
+.akc-key-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.akc-key-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.akc-key-input {
+  width: 100%;
+  margin-bottom: 12px;
+  font-family: var(--font-monospace);
+  font-size: 0.85em;
+}
+
+.akc-key-row .akc-key-input {
+  width: auto;
+  margin-bottom: 0;
+  flex: 1 1 220px;
+}
+
+.akc-console-fields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  width: 100%;
+}
+
+.akc-claude-auth {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.akc-claude-auth .akc-key-input {
+  flex: 1 1 220px;
+  margin-bottom: 0;
+}
+
+.akc-console-fields .akc-key-input {
+  flex: 1 1 200px;
+}
+
+.akc-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.akc-add-row-btn {
+  margin-right: auto;
 }
 
 .akc-hidden {
@@ -241,23 +334,126 @@
   justify-content: flex-end;
 }
 
-@media (max-width: 500px) {
-  .akc-header h2 {
-    font-size: 1.1em;
-  }
+.akc-checking {
+  color: var(--text-muted);
+  font-style: italic;
+}
 
-  .akc-section-header {
-    padding: 6px 8px;
-    gap: 4px;
-  }
+.akc-checking::before {
+  content: '';
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--text-muted);
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: akc-spin 0.8s linear infinite;
+  vertical-align: middle;
+  margin-right: 4px;
+}
 
-  .akc-section-title {
-    font-size: 0.85em;
-  }
+@keyframes akc-spin {
+  to { transform: rotate(360deg); }
+}
 
-  .akc-table th,
-  .akc-table td {
-    padding: 3px 6px;
-    font-size: 0.8em;
-  }
+/* A table wider than its section: key, status and buttons on one line, labelled values below. */
+.akc-compact thead {
+  display: none;
+}
+
+.akc-compact .akc-table,
+.akc-compact tbody {
+  display: block;
+}
+
+.akc-compact tr:not(.akc-hidden) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  border-top: 1px solid var(--background-modifier-border);
+}
+
+.akc-compact tr::after {
+  content: '';
+  order: 1;
+  flex-basis: 100%;
+}
+
+.akc-compact .akc-table td {
+  border-top: none;
+}
+
+.akc-compact .akc-actions {
+  margin-left: auto;
+}
+
+.akc-compact td:not(.akc-key, .akc-status-cell, .akc-actions) {
+  order: 2;
+}
+
+.akc-compact td:not(.akc-key, .akc-status-cell, .akc-actions):empty {
+  display: none;
+}
+
+.akc-compact td:not(.akc-key, .akc-status-cell, .akc-actions)::before {
+  content: attr(data-label) ' ';
+  font-size: 0.75em;
+  color: var(--text-muted);
+}
+
+/* Claude Code limits block: plan badge + one line per limit window */
+.akc-cc-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+
+.akc-cc-plan {
+  font-size: 11px;
+  font-weight: 600;
+  opacity: 0.75;
+  padding: 0 5px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 4px;
+}
+
+.akc-limits {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.akc-limit {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.akc-limit-label {
+  width: 18px;
+  opacity: 0.7;
+  font-variant-numeric: tabular-nums;
+}
+
+.akc-limit-pct {
+  min-width: 34px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.akc-limit-pct.is-warn {
+  color: var(--text-warning);
+}
+
+.akc-limit-reset {
+  opacity: 0.65;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Claude Code Plan has no header row; pad the single row so the section matches a one-key provider. */
+.akc-section--plan .akc-table td {
+  padding: 10px 8px;
 }

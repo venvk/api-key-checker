@@ -1,14 +1,25 @@
 # === SECRETS — never commit ===
-# Obsidian writes your saved API keys here at runtime. Keep it out of git.
-data.json
+# Obsidian writes your saved API keys here at runtime. The wildcard also covers
+# backups and sync duplicates such as "data 2.json" and "data.json.bak".
+data*.json*
+.env*
+*.pem
+*.key
 
+# === Private notes and agent files ===
+AGENTS*.md
+CLAUDE*.md
+TECH_STACK*.md
+.claude/
+graphify-out/
+.playwright-mcp/
 # === Build output (shipped via GitHub release, not the repo) ===
 main.js
 *.js.map
 *.map
 
 # === Dependencies ===
-node_modules/
+node_modules
 
 # === Editor / tooling / OS junk ===
 .vscode/
@@ -17,3 +28,4 @@ node_modules/
 .mimocode/
 .DS_Store
 *.log
+.kimchi/

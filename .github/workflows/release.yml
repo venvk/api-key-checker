@@ -24,7 +24,9 @@ jobs:
 
             - name: Build plugin
               run: |
-                  npm install
+                  npm ci
+                  npm run lint
+                  npm test
                   npm run build
 
             - name: Attest build artifacts
