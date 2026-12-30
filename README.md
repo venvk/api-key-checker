@@ -447,4 +447,4 @@ A provider with its own API also needs a check function in `src/checker.ts` and 
 
 ## License
 
-[MIT](LICENSE) © VenvStore
+[MIT](LICENSE) © venvk

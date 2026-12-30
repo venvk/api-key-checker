@@ -1415,7 +1415,9 @@ function readClaudeCodeToken(): string | undefined {
   try {
     if (!Platform.isDesktopApp) return undefined;
     // Electron's renderer exposes Node through window.require; a bare import() does not resolve there.
-    const nodeRequire = (window as Window & { require?: (id: string) => typeof import('child_process') }).require;
+    // Typed by hand, so that type checks do not depend on @types/node being installed.
+    type ChildProcess = { execFileSync(file: string, args: string[], options: { encoding: 'utf8'; timeout: number }): string };
+    const nodeRequire = (window as Window & { require?: (id: string) => ChildProcess }).require;
     if (!nodeRequire) return undefined;
     const cp = nodeRequire('child_process');
     const raw: string = cp.execFileSync('security', ['find-generic-password', '-s', 'Claude Code-credentials', '-w'], {
